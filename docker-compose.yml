@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:23011:23011"
+    volumes:
+      - reel:/data
+volumes:
+  reel:

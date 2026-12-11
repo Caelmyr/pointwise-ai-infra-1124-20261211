@@ -1,0 +1,341 @@
+{
+  "roster": {
+    "window": "quiet",
+    "states": [
+      "A",
+      "B",
+      "C"
+    ],
+    "marks": [
+      {
+        "trace": "t00",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t01",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t02",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t03",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t04",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t05",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t06",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t07",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t08",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t09",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t10",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t11",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t12",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t13",
+        "length": 4,
+        "site": "east"
+      },
+      {
+        "trace": "t14",
+        "length": 4,
+        "site": "west"
+      },
+      {
+        "trace": "t15",
+        "length": 4,
+        "site": "east"
+      }
+    ],
+    "cohorts": [
+      {
+        "group": "full",
+        "members": [
+          "t00",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07",
+          "t08",
+          "t09",
+          "t10",
+          "t11",
+          "t12",
+          "t13",
+          "t14",
+          "t15"
+        ]
+      },
+      {
+        "group": "narrow",
+        "members": [
+          "t00",
+          "t01"
+        ]
+      },
+      {
+        "group": "alpha",
+        "members": [
+          "t00",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05",
+          "t06",
+          "t07"
+        ]
+      },
+      {
+        "group": "beta",
+        "members": [
+          "t00",
+          "t01",
+          "t02",
+          "t03",
+          "t08",
+          "t09",
+          "t10",
+          "t11"
+        ]
+      },
+      {
+        "group": "gamma",
+        "members": [
+          "t00",
+          "t01",
+          "t04",
+          "t05",
+          "t08",
+          "t09",
+          "t12",
+          "t13"
+        ]
+      }
+    ],
+    "alpha": [
+      1,
+      20
+    ],
+    "minimum": 2,
+    "occupancy_alarm": 30
+  },
+  "bundles": [
+    {
+      "window": "quiet",
+      "bundle": "bin-0",
+      "pieces": [
+        {
+          "trace": "t00",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t01",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t02",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t03",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t04",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t05",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t06",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t07",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "window": "quiet",
+      "bundle": "bin-8",
+      "pieces": [
+        {
+          "trace": "t08",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t09",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t10",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t11",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t12",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t13",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "trace": "t14",
+          "start": 0,
+          "states": [
+            "A",
+            "C",
+            "B",
+            "A"
+          ]
+        },
+        {
+          "trace": "t15",
+          "start": 0,
+          "states": [
+            "A",
+            "B",
+            "C",
+            "A"
+          ]
+        }
+      ]
+    }
+  ]
+}

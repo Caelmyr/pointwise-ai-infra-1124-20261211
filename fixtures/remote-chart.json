@@ -1,0 +1,17 @@
+{
+  "window": "drift",
+  "ticket": {
+    "window": "drift",
+    "roster": "2ef1f0d1d74e2378187b0b1ebd35cf74fabcf794b23f51a0dad2652edca6410d",
+    "evidence": "f226a961b29eaf25e6fba874b7f39c33a3876f0e162eb14d1670865bfd71598f",
+    "route": "chart",
+    "decision": {
+      "method": "trace-reflection",
+      "state": "alarm",
+      "statistic": 48,
+      "tail": "1/32768"
+    },
+    "minimum": 2,
+    "digest": "81dd47e0d2a53e21a6389c8d4d86001c73b122cb007cb7986d4afcd22ac87780"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "window": "drift",
+  "notice": "withdraw-one",
+  "members": [
+    "t00"
+  ],
+  "reason": "Removal requested before the next chart"
+}
