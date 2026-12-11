@@ -1,6 +1,6 @@
 from flowquilt.current.service import describe
 from flowquilt.release.service import route_name
-from flowquilt.validation import InputError, fingerprint, label, object_with
+from flowquilt.validation import InputError, fingerprint, label, object_with, wire
 
 
 def order(data):
@@ -36,12 +36,42 @@ def rendering(roster, seal, request, members):
     return {"traces": len(members), "aggregate": public_stats}
 
 
+def delivery_cost(payload):
+    """Pure, replay-stable measure of what an outlet actually handed over.
+
+    Chart payloads carry only anonymous aggregates; vault payloads carry one
+    clip per request trace.  The cost therefore makes the data-minimization
+    difference between the two outlets visible on every receipt.
+    """
+    if "clips" in payload:
+        clips = payload["clips"]
+        return {
+            "outlet": "vault",
+            "observation_units": len(clips),
+            "state_coordinates": sum(len(clip["states"]) for clip in clips),
+            "payload_bytes": len(wire(payload)),
+            "per_request_clips": True,
+        }
+    aggregate = payload["aggregate"]
+    return {
+        "outlet": "chart",
+        "observation_units": payload["traces"],
+        "state_coordinates": aggregate["legs"] + payload["traces"],
+        "payload_bytes": len(wire(payload)),
+        "per_request_clips": False,
+    }
+
+
 def ticket(request, authorization, payload):
     content = dict(request, authorization=authorization["digest"], contents=payload)
-    return dict(content, receipt=fingerprint(content))
+    return dict(
+        content,
+        cost=delivery_cost(payload),
+        receipt=fingerprint(content),
+    )
 
 
-def legacy_guard(book, roster, members):
+def legacy_guard(book, roster, members, request=None):
     return None
 
 

@@ -1,3 +1,5 @@
+from flowquilt.current.flow import reflection_analysis
+from flowquilt.release.policy import POLICY, default_route
 from flowquilt.release.ticket import (
     documented,
     make_ticket,
@@ -9,11 +11,12 @@ from flowquilt.validation import InputError, label, object_with
 
 
 def standard_route(roster, report):
+    """The original fixed chart chooser, retained for explicit injection."""
     return "chart"
 
 
 class Releases:
-    def __init__(self, reel, current, choose=standard_route):
+    def __init__(self, reel, current, choose=default_route):
         self.reel = reel
         self.current = current
         self.choose = choose
@@ -60,12 +63,22 @@ class Releases:
             roster = book.need("roster")
             sealed = book.get("seal")
             available = book.get("release")
+            diagnosis = None
+            policy_route = None
+            if sealed is not None:
+                analysis = reflection_analysis(roster, sealed["traces"])
+                diagnosis = analysis["decision"]
+                policy_route = default_route(roster, {"decision": diagnosis})
         return {
             "window": window,
             "sealed": sealed is not None,
             "route": available["route"] if available else None,
             "groups": sorted(roster["cohorts"]),
             "minimum": roster["minimum"],
+            "diagnosis": diagnosis,
+            "default_policy": POLICY["name"],
+            "policy_route": policy_route,
+            "policy_reason": POLICY["reason"],
         }
 
     def inspect_sources(self, window):

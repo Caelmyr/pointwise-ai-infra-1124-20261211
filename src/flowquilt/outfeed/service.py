@@ -1,8 +1,8 @@
 from flowquilt.consent.service import resolve
+from flowquilt.outfeed.contract import chart_guard
 from flowquilt.outfeed.page import (
     format_page,
     index_by_group,
-    legacy_guard,
     order,
     rendering,
     ticket,
@@ -13,7 +13,7 @@ from flowquilt.validation import InputError, label, natural
 
 
 class Outfeed:
-    def __init__(self, reel, guard=legacy_guard):
+    def __init__(self, reel, guard=chart_guard):
         self.reel = reel
         self.guard = guard
 
@@ -30,7 +30,7 @@ class Outfeed:
                 return previous["receipt"]
             roster, release, members, seal = inputs(book, request)
             if request["route"] == "chart":
-                self.guard(book, roster, members)
+                self.guard(book, roster, members, request)
             visible = rendering(roster, seal, request, members)
             receipt = ticket(request, release, visible)
             book.add(
@@ -55,10 +55,11 @@ class Outfeed:
         request = order(
             {"window": window, "group": group, "route": route, "request": "preview"}
         )
+        guard_report = None
         with self.reel.open(request["window"]) as book:
             roster, release, members, seal = inputs(book, request)
             if route == "chart":
-                self.guard(book, roster, members)
+                guard_report = self.guard(book, roster, members, request)
             preview = rendering(roster, seal, request, members)
         count = preview["traces"] if route == "chart" else len(preview["clips"])
         return {
@@ -67,6 +68,7 @@ class Outfeed:
             "route": route,
             "count": count,
             "authorization": release["digest"],
+            "guard": guard_report,
         }
 
     def ledger(self, window):

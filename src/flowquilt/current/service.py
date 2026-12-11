@@ -1,3 +1,4 @@
+from flowquilt.current.flow import reflection_analysis, reflection_decision
 from flowquilt.current.sweep import (
     describe,
     per_site,
@@ -10,7 +11,7 @@ from flowquilt.validation import InputError, label, natural
 
 
 class Current:
-    def __init__(self, reel, estimator=visit_alarm):
+    def __init__(self, reel, estimator=reflection_decision):
         self.reel = reel
         self.estimator = estimator
 
@@ -24,13 +25,21 @@ class Current:
             )
         traces = seal["traces"]
         observations = describe(roster["states"], traces.values())
+        analysis = reflection_analysis(roster, traces)
         return dict(
             observations,
             window=roster["window"],
             evidence=seal["digest"],
             traces=len(traces),
             decision=self.estimator(roster, traces),
+            flow=analysis,
         )
+
+    def flow(self, window):
+        with self.reel.open(label(window, "window")) as book:
+            roster = book.need("roster")
+            seal = book.need("seal")
+            return reflection_analysis(roster, seal["traces"])
 
     def report(self, window):
         with self.reel.open(label(window, "window")) as book:

@@ -35,6 +35,7 @@ VIEWS = {
     "gaps": ("traces", "gaps", ("window",), ()),
     "stripe": ("traces", "stripe", ("window", "trace"), ()),
     "report": ("current", "report", ("window",), ()),
+    "flow": ("current", "flow", ("window",), ()),
     "recount": ("current", "recount", ("window", "group"), ()),
     "compare": ("current", "compare", ("first", "second"), ()),
     "spread": ("current", "spread", ("window",), ()),
